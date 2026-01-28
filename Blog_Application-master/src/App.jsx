@@ -20,11 +20,11 @@ return (
       <Route path='/login' element={<LoginForm/>}/>
       <Route path="/register" element={<RegisterForm/>}/>
       <Route path="/blog.com" element={<Home/>}/>
-      <Route path="/editor" element={<Editor />} />
-      <Route path="/profile" element={<Profile />} />
+      <Route path="/editor" element={<Editor/>} />
+      <Route path="/profile" element={<Profile/>} />
       <Route path="/dashboard" element={<Dashboard/>}/>
       <Route path="/posts/:id" element={<Postcard/>} />
-      <Route path="/posts/:id/edit" element={<EditPost />} />
+      <Route path="/posts/:id/edit" element={<EditPost/>} />
     </Routes>
     </>
   );
