@@ -146,7 +146,11 @@ router.post("/posts", authMiddleware, async (req, res) => {
       ...req.body,
       author: req.user.id  // Link post to user
     });
-    console.log(req.user.id)
+    //console.log(req.user.id)
+    if(!post)
+    {
+      return res.status(409).json({message:"Invalid Post"})
+    }
     await post.save();
 
     await User.findByIdAndUpdate(req.user.id, {$inc: { "stats.totalCreated": 1 }},{new:true});
@@ -168,11 +172,19 @@ router.post("/posts", authMiddleware, async (req, res) => {
 
 
 router.get("/posts/me", authMiddleware, async (req, res) => {
-  const posts = await Post.find({ author: req.user.id }).sort({
-    createdAt: -1,
-  });
+ try {
+  const posts = await Post.find({ author: req.user.id }).sort({createdAt: -1,});
+  if(!posts)
+  {
+    return res.status(404).json({ message: "No posts found" });
+  }
+  return res.status(200).json(posts);
+ } catch (error) 
+ {
+  console.log(error)
+  return res.status(500).json({ message: "Failed to fetch posts" });
+ }
 
-  res.json(posts);
 });
 
 router.get("/posts/dashboard", authMiddleware, async (req, res) => {
@@ -282,9 +294,9 @@ router.get("/posts/:id", async (req, res) => {
       return res.status(404).json({ message: "Post not found" });
     }
 
-    res.json(post);
+    return res.status(200).json(post);
   } catch (err) {
-    res.status(500).json({ message: "Failed to fetch post" });
+    return res.status(500).json({ message: "Failed to fetch post" });
   }
 });
 

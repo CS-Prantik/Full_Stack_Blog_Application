@@ -92,6 +92,7 @@ const RegisterForm = () => {
                                 className="form-input"
                                 placeholder='Enter Name'
                                 onChange={inputChange}
+                                autoComplete='name'
                             />
                             {errors.name && <p className="error-text">{errors.name}</p>}
                         </div>
@@ -105,6 +106,7 @@ const RegisterForm = () => {
                                 className="form-input"
                                 placeholder='Enter Email'
                                 onChange={inputChange}
+                                autoComplete='email'
                             />
                             {errors.email && <p className="error-text">{errors.email}</p>}
                         </div>
@@ -118,6 +120,7 @@ const RegisterForm = () => {
                                 className="form-input"
                                 placeholder='Enter Password'
                                 onChange={inputChange}
+                                autoComplete='new-password'
                             />
                             {errors.password && <p className="error-text">{errors.password}</p>}
                         </div>
@@ -131,42 +134,10 @@ const RegisterForm = () => {
                                 className="form-input"
                                 placeholder='Enter Confirm Password'
                                 onChange={inputChange}
+                                autoComplete='new-password'
                             />
                             {errors.confirmpassword && <p className="error-text">{errors.confirmpassword}</p>}
                         </div>
-
-                        {/* <div className="form-group">
-                    <label className="form-label">Role</label>
-                    <div style={{ display: 'flex', gap: '1rem' }}>
-                        <label>
-                            <input
-                                type="radio"
-                                name="role"
-                                value="Reader"
-                                onChange={inputChange}
-                            /> Reader
-                        </label>
-
-                        <label>
-                            <input
-                                type="radio"
-                                name="role"
-                                value="Author"
-                                onChange={inputChange}
-                            /> Author
-                        </label>
-
-                        <label>
-                            <input
-                                type="radio"
-                                name="role"
-                                value="Editor"
-                                onChange={inputChange}
-                            /> Editor
-                        </label>
-                    </div>
-                    {errors.role && <p className="error-text">{errors.role}</p>}
-                </div> */}
 
                         <button type="submit" className="btn-primary">
                             Register

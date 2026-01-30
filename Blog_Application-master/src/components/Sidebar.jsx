@@ -13,7 +13,7 @@ const Sidebar = () => {
     
      <div className="logo" style={{marginLeft:"20px",marginRight:"20px"}}>CONTENTS</div>
 
-      <NavItem icon={<Home size={20} />} label="Home" />
+      <Link to="/blog.com"><NavItem icon={<Home size={20} />} label="Home" /></Link>
       <NavItem icon={<Library size={20} />} label="Library" />
        <Link to="/profile"><NavItem icon={<User size={20} />} label="Profile" /></Link>
       <NavItem icon={<FileText size={20} />} label="Stories" />
