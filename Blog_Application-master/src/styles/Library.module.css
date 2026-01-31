@@ -1,0 +1,821 @@
+/* ========================================
+   PAGE LAYOUT & GLOBAL Styles
+   ======================================== */
+.pageContainer {
+    display: flex;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'Inter', sans-serif;
+    color: #1a202c;
+    padding-bottom: 4rem;
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #111 0%, #333 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+}
+
+.newListButton {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.newListButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(22, 163, 74, 0.4);
+}
+
+.newListButton:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   TABS
+   ======================================== */
+.tabs {
+    display: flex;
+    gap: 2.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.tab {
+    padding-bottom: 1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #718096;
+    border-bottom: 3px solid transparent;
+    position: relative;
+}
+
+.tab:hover {
+    color: #2d3748;
+}
+
+.tabActive {
+    color: #1a202c;
+    border-bottom-color: #1a202c;
+}
+
+/* ========================================
+   INFO BANNER
+   ======================================== */
+.infoBanner {
+    background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+    border-radius: 1.5rem;
+    padding: 3rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(34, 197, 94, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bannerContent {
+    max-width: 32rem;
+    position: relative;
+    z-index: 10;
+}
+
+.bannerTitle {
+    color: white;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.bannerButton {
+    background-color: #111827;
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.bannerButton:hover {
+    background-color: #1f2937;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.bannerIconWrapper {
+    position: relative;
+    z-index: 10;
+    margin-right: 4rem;
+}
+
+.bannerIcon {
+    width: 8rem;
+    height: 8rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.bannerIconSvg {
+    width: 4rem;
+    height: 4rem;
+    color: #16a34a;
+}
+
+.bannerCloseButton {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+    z-index: 20;
+}
+
+.bannerCloseButton:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.bannerCircle1 {
+    position: absolute;
+    top: -2rem;
+    right: -2rem;
+    width: 16rem;
+    height: 16rem;
+    background-color: #4ade80;
+    border-radius: 50%;
+    opacity: 0.4;
+    filter: blur(40px);
+}
+
+.bannerCircle2 {
+    position: absolute;
+    bottom: -4rem;
+    right: 8rem;
+    width: 12rem;
+    height: 12rem;
+    background-color: #86efac;
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(40px);
+}
+
+/* ========================================
+   LISTS GRID
+   ======================================== */
+.listsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+.listCard {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.listCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.listCardContent {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.listCardLeft {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.listAvatar {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: #f0f2f5;
+    border-radius: 0.75rem;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.listAvatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatarPlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.listInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.listAuthor {
+    font-size: 0.875rem;
+    color: #718096;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.listName {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.listMeta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #a0aec0;
+    font-weight: 500;
+}
+
+.lockIcon {
+    width: 1rem;
+    height: 1rem;
+    color: #a0aec0;
+}
+
+.listActions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.listActionButton {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    color: #a0aec0;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.listActionButton:hover {
+    background-color: #f7fafc;
+    color: #4a5568;
+    border-color: #e2e8f0;
+}
+
+/* ========================================
+   READING HISTORY
+   ======================================== */
+.historyBanner {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.historyBannerText {
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.clearHistoryButton {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.025em;
+    font-size: 0.95rem;
+}
+
+.clearHistoryButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.clearHistoryButton span {
+    position: relative;
+    z-index: 1;
+}
+
+.clearHistoryButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+.clearHistoryButton:hover::before {
+    opacity: 1;
+}
+
+.clearHistoryButton:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.historyList {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.historyItem {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.historyItem:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+.historyItemContent {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.historyItemLeft {
+    flex: 1;
+}
+
+.historyItemHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.historyItemIcon {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.historyItemMeta {
+    font-size: 0.875rem;
+    color: #718096;
+    font-weight: 500;
+}
+
+.historyItemTitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1.25;
+}
+
+.historyItemTitle:hover {
+    color: #4a5568;
+    background: linear-gradient(135deg, #111 0%, #333 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.historyItemSubtitle {
+    color: #718096;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.historyItemActions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.875rem;
+    color: #718096;
+}
+
+.historyItemStat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.historyItemStatIcon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.starIcon {
+    color: #eab308;
+}
+
+.historyItemActionButton {
+    margin-left: 0;
+    color: #a0aec0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.historyItemActionButton:hover {
+    background-color: #f7fafc;
+    color: #4a5568;
+}
+
+.historyItemImage {
+    width: 200px;
+    height: 134px;
+    object-fit: cover;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ========================================
+   PLACEHOLDERS
+   ======================================== */
+.placeholder {
+    text-align: center;
+    padding: 5rem 0;
+    color: #a0aec0;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(26, 32, 44, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 2000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.modal {
+    background: white;
+    border-radius: 1.5rem;
+    max-width: 36rem;
+    width: 100%;
+    padding: 2.5rem;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modalCloseButton {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: #a0aec0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.modalCloseButton:hover {
+    background-color: #f7fafc;
+    color: #4a5568;
+}
+
+.modalTitle {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.modalForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background-color: #f7fafc;
+    border-radius: 1rem;
+    border: 2px solid transparent;
+    outline: none;
+    transition: all 0.2s;
+    font-size: 1rem;
+    color: #2d3748;
+}
+
+.input:focus {
+    background-color: white;
+    border-color: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+}
+
+.textarea {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    background-color: #f7fafc;
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    outline: none;
+    resize: none;
+    transition: all 0.2s;
+    font-size: 1rem;
+    color: #2d3748;
+    font-family: inherit;
+}
+
+.textarea:focus {
+    background-color: white;
+    border-color: #22c55e;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+}
+
+.charCount {
+    text-align: right;
+    font-size: 0.875rem;
+    color: #a0aec0;
+    margin-top: 0.5rem;
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+    width: fit-content;
+}
+
+.checkboxLabel:hover {
+    background-color: #f7fafc;
+}
+
+.checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.25rem;
+    border: 2px solid #cbd5e0;
+    accent-color: #22c55e;
+    cursor: pointer;
+}
+
+.checkboxText {
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.modalActions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 2rem;
+}
+
+.cancelButton {
+    padding: 0.75rem 2rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 9999px;
+    font-weight: 600;
+    background: white;
+    color: #718096;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cancelButton:hover {
+    background-color: #f7fafc;
+    border-color: #cbd5e0;
+    color: #4a5568;
+}
+
+.createButton {
+    padding: 0.75rem 2.5rem;
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    color: white;
+    border-radius: 9999px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+}
+
+.createButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(22, 163, 74, 0.4);
+}
+
+.createButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ========================================
+   ICONS
+   ======================================== */
+.icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.iconSmall {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .tabs {
+        overflow-x: auto;
+        gap: 1.5rem;
+        padding-bottom: 0px;
+    }
+
+    .infoBanner {
+        flex-direction: column;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .bannerIconWrapper {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    .historyItemContent {
+        flex-direction: column;
+    }
+
+    .historyItemImage {
+        width: 100%;
+        height: 200px;
+    }
+}

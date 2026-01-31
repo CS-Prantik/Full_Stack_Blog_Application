@@ -266,19 +266,32 @@ router.delete("/posts/:id", authMiddleware, async (req, res) => {
 router.get("/posts/me", authMiddleware, async (req, res) => {
   try {
     const { search } = req.query;
+    const userId = req.user.id; // or req.user._id depending on your authMiddleware
     
-    console.log("Search param:", search); // Debug log
+    console.log("Search param:", search);
+    console.log("User ID:", userId);
 
-    let query = {};
+    // Base query - always filter by author (current user)
+    let query = {
+      author: userId
+    };
 
+    // Add search condition if search term exists
     if (search && search.trim() !== "") {
-      query = {
-        title: { $regex: search.trim(), $options: "i" }
+      query.title = { 
+        $regex: search.trim(), 
+        $options: "i" // case-insensitive
       };
     }
 
-    const posts = await Post.find(query).sort({ createdAt: -1 });
-    console.log(posts)
+    console.log("Query:", query); // Debug log
+
+    const posts = await Post.find(query)
+      .sort({ createdAt: -1 })
+      .populate('author', 'name email'); // Optional: populate author details
+
+    console.log("Found posts:", posts.length);
+    
     return res.status(200).json(posts);
   } catch (err) {
     console.error("FETCH MY POSTS ERROR:", err);
@@ -286,9 +299,45 @@ router.get("/posts/me", authMiddleware, async (req, res) => {
   }
 });
 
+
+router.get("/posts/me", authMiddleware, async (req, res) => {
+  try {
+    const { search } = req.query;
+    const userId = req.user.id; // or req.user._id depending on your authMiddleware
+    
+    console.log("Search param:", search);
+    console.log("User ID:", userId);
+
+    // IMPORTANT: Build the query correctly
+    let query = {
+      author: userId  // Always filter by the authenticated user
+    };
+
+    // CRITICAL FIX: Only add search condition when search is provided
+    // This prevents returning all posts when search is empty
+    if (search && search.trim() !== "") {
+      query.title = { 
+        $regex: search.trim(), 
+        $options: "i" 
+
+      };
+      const posts = await Post.find(query).sort({ createdAt: -1 });
+      return res.status(200).json(posts);
+    } else 
+      {
+      return res.status(404).json({ message: "No search term provided" });
+      }
+
+  } catch (err) {
+    console.error("FETCH MY POSTS ERROR:", err);
+    return res.status(500).json({ message: "Failed to fetch posts" });
+  }
+});
+
+
 router.get("/posts/:id", async (req, res) => {
   try {
-    const post = await Post.findById(req.params.id);
+    const post = await Post.findById(req.params.id).populate('author', 'name picture');
 
     if (!post) {
       return res.status(404).json({ message: "Post not found" });

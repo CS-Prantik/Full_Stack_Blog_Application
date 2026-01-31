@@ -24,6 +24,31 @@ const Postcard = () => {
     fetchPost();
   }, [id]);
 
+  useEffect(() => {
+    if (post && token) {
+      const addToHistory = async () => {
+        try {
+          await axios.post('http://localhost:5000/library/reading-history', {
+            blogId: post._id,
+            title: post.title,
+            subtitle: post.content.slice(0, 100), // Create a subtitle/excerpt
+            author: post.author?.name || 'Unknown',
+            image: post.image || '', // Assuming post object has image or I should check schema
+            // postschema doesn't show 'image' in the file I viewed earlier (Step 130), only title, content, tags, author.
+            // But let's check if I missed it. Postschema (Step 130) line 3-13: title, content, tags, author. No image?
+            // User might have added it elsewhere or uses default.
+            // I'll send empty string or generic placeholder if needed.
+          }, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+        } catch (err) {
+          console.error("Failed to add to history", err);
+        }
+      };
+      addToHistory();
+    }
+  }, [post, token]);
+
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this story?")) return;
 

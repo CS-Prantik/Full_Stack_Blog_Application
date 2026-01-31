@@ -13,6 +13,7 @@
   /* Width of sidebar */
   padding: 32px 64px 0 64px;
   max-width: 1192px;
+  
 }
 
 @media (max-width: 1024px) {

@@ -51,6 +51,7 @@ const Home = () => {
           </div>
 
           <div className={styles.searchBox}>
+            
             <input
               type="text"
               placeholder="Search blogs, topics, authors..."
