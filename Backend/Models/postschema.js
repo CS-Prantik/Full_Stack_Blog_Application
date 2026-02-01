@@ -8,6 +8,10 @@ const postSchema = new mongoose.Schema(
     author: {
       type: mongoose.Schema.Types.ObjectId,
     },
+    type: {
+        type: String,
+        default: 'post' // 'post' or 'story'
+    }
   },
   { timestamps: true }
 );
