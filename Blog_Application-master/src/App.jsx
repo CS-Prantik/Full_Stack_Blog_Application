@@ -13,6 +13,7 @@ import EditPost from './components/EditPost';
 import Stats from './pages/Stats'
 import Library from './pages/Library'
 import ListDetails from './pages/ListDetails'
+import Stories from './pages/Stories'
 axios.defaults.baseURL = 'http://localhost:5000/user'
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
         <Route path="/stats" element={<Stats />} />
         <Route path="/library" element={<Library />} />
         <Route path="/library/list/:id" element={<ListDetails />} />
+        <Route path="/stories" element={<Stories />} />
       </Routes>
     </>
   );

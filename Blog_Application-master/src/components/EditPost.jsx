@@ -405,13 +405,13 @@ const EditPost = () => {
               <Code size={18} />
             </button>
 
-            <button
+            {/* <button
               type="button"
               className={styles.toolBtn}
               onClick={() => imageInputRef.current.click()}
             >
               <ImageIcon size={18} />
-            </button>
+            </button> */}
           </div>
         )}
 

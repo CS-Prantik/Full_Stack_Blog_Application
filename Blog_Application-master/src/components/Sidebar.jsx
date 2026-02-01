@@ -15,8 +15,8 @@ const Sidebar = () => {
 
       <Link to="/blog.com"><NavItem icon={<Home size={20} />} label="Home" /></Link>
       <Link to="/library"><NavItem icon={<Library size={20} />} label="Library" /></Link>
-       <Link to="/profile"><NavItem icon={<User size={20} />} label="Profile" /></Link>
-      <NavItem icon={<FileText size={20} />} label="Stories" />
+      <Link to="/profile"><NavItem icon={<User size={20} />} label="Profile" /></Link>
+      <Link to="/stories"><NavItem icon={<FileText size={20} />} label="Stories" /></Link>
       <Link to="/stats"><NavItem icon={<BarChart2 size={20} />} label="Stats" /></Link>
     </aside>
   );

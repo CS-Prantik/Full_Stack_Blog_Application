@@ -30,7 +30,7 @@ const BlogFeed = ({ search }) => {
         const res = await axios.get(
           "http://localhost:5000/user/posts/me",
           {
-            params: { search },
+            params: { search, type: 'exclude:story' },
             headers: {
               Authorization: `Bearer ${token}`,
             },

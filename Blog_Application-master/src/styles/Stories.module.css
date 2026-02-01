@@ -1,0 +1,244 @@
+.pageContainer {
+    max-width: 1000px;
+    margin: 80px auto 0;
+    /* Account for fixed sidebar/navbar */
+    padding: 0 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Header Section */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.title {
+    font-size: 42px;
+    font-weight: 600;
+    color: #242424;
+    margin: 0;
+}
+
+.importButton {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #242424;
+    background: transparent;
+    color: #242424;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.importButton:hover {
+    background: #242424;
+    color: white;
+}
+
+.newStoryButton {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: #1a8917;
+    color: white;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    margin-left: 12px;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #e6e6e6;
+    margin-bottom: 32px;
+    gap: 32px;
+}
+
+.tab {
+    padding: 12px 0;
+    font-size: 14px;
+    color: #757575;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.tab:hover {
+    color: #242424;
+}
+
+.activeTab {
+    color: #242424;
+    font-weight: 500;
+}
+
+.activeTab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #242424;
+}
+
+/* Story List */
+.storyList {
+    display: flex;
+    flex-direction: column;
+}
+
+.storyItem {
+    padding: 24px 0;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.storyTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #242424;
+    margin: 0 0 8px 0;
+    cursor: pointer;
+}
+
+.storyMeta {
+    font-size: 13px;
+    color: #757575;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.storyStatus {
+    font-size: 13px;
+    color: #757575;
+}
+
+.storyActions {
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+}
+
+.actionData {
+    color: #757575;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.actionData:hover {
+    color: #242424;
+}
+
+.deleteBtn {
+    color: #c94a4a;
+    font-size: 13px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.deleteBtn:hover {
+    color: #b91c1c;
+}
+
+/* Modal */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+    text-align: center;
+}
+
+.closeButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #757575;
+}
+
+.modalTitle {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #242424;
+}
+
+.modalSubtitle {
+    font-size: 16px;
+    color: #757575;
+    margin-bottom: 32px;
+}
+
+.inputGroup {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.modalInput {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #e6e6e6;
+    border-radius: 4px;
+    outline: none;
+}
+
+.modalInput:focus {
+    border-color: #242424;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.cancelBtn {
+    padding: 8px 24px;
+    border-radius: 20px;
+    border: 1px solid #c94a4a;
+    background: white;
+    color: #c94a4a;
+    cursor: pointer;
+}
+
+.importBtn {
+    padding: 8px 24px;
+    border-radius: 20px;
+    border: 1px solid #1a8917;
+    background: #1a8917;
+    color: white;
+    cursor: pointer;
+}
+
+.importBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
