@@ -8,7 +8,7 @@
   justify-content: center;
   padding: 60px 20px;
   font-family: 'Inter', sans-serif;
-   background: rgba(255, 138, 255, 0.12);
+  background: rgba(255, 138, 255, 0.12);
 }
 
 .articleContainer {
@@ -34,6 +34,7 @@
     opacity: 0;
     transform: translateY(40px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -96,7 +97,7 @@
   .header {
     padding: 32px 0 24px;
   }
-  
+
   .title {
     font-size: 36px;
   }
@@ -192,20 +193,24 @@
 }
 
 .content pre {
-  background: #1a202c;
-  color: #e2e8f0;
+  background: #f8fafc;
+  color: #2d3748;
   padding: 24px;
   border-radius: 12px;
   overflow-x: auto;
   margin: 32px 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.content pre:empty {
+  display: none;
 }
 
 .content pre code {
   background: transparent;
   padding: 0;
   border: none;
-  color: #e2e8f0;
+  color: inherit;
 }
 
 .content img {
@@ -220,7 +225,7 @@
     padding: 32px 0;
     font-size: 17px;
   }
-  
+
   .content p:first-of-type {
     font-size: 18px;
   }
@@ -300,13 +305,13 @@
     padding: 20px 0 0;
     flex-wrap: wrap;
   }
-  
+
   .backBtn {
     width: 100%;
     margin-right: 0;
     margin-bottom: 12px;
   }
-  
+
   .editBtn,
   .deleteBtn {
     flex: 1;

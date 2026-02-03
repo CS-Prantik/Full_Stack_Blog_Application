@@ -90,9 +90,10 @@ const Postcard = () => {
           </div>
         </div>
 
-        <div className={styles.content}>
-          <p>{post.content}</p>
-        </div>
+        <div
+          className={styles.content}
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
 
         <div className={styles.actions}>
           <button onClick={() => navigate(-1)} className={styles.backBtn}>

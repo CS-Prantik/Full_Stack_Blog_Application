@@ -26,13 +26,11 @@ function App() {
         <Route path="/blog.com" element={<Home />} />
         <Route path="/editor" element={<Editor />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/posts/:id" element={<Postcard />} />
         <Route path="/posts/:id/edit" element={<EditPost />} />
         <Route path="/stats" element={<Stats />} />
         <Route path="/library" element={<Library />} />
         <Route path="/library/list/:id" element={<ListDetails />} />
-        <Route path="/stories" element={<Stories />} />
       </Routes>
     </>
   );

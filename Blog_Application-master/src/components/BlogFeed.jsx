@@ -69,13 +69,13 @@ const BlogFeed = ({ search }) => {
                 <span className="tab-icon">🔥</span>
                 For you
               </div>
-              <div
+              {/* <div
                 className={`tab ${activeTab === "featured" ? "active" : ""}`}
                 onClick={() => setActiveTab("featured")}
               >
                 <span className="tab-icon">⭐</span>
                 Featured
-              </div>
+              </div> */}
             </div>
           </div>
         </header>
@@ -136,8 +136,8 @@ const BlogFeed = ({ search }) => {
                     </h3>
 
                     <p className="blog-excerpt">
-                      {post.content.slice(0, 180)}
-                      {post.content.length > 180 && '...'}
+                      {post.content.replace(/<[^>]+>/g, '').slice(0, 180)}
+                      {post.content.replace(/<[^>]+>/g, '').length > 180 && '...'}
                     </p>
 
                     <div className="card-footer">

@@ -246,6 +246,12 @@
     transform: translateY(0);
 }
 
+.activeToolBtn {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
 /* ========================================
    EDITOR AREA
    ======================================== */

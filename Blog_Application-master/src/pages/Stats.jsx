@@ -140,13 +140,13 @@ const Stats = () => {
                     </div>
 
                     <div className={navStyles.searchBox}>
-                        <input
+                        {/* <input
                             type="text"
                             placeholder="Search blogs, topics, authors..."
                             className={navStyles.searchInput}
                             value={search}
                             onChange={(e) => setsearch(e.target.value)}
-                        />
+                        /> */}
                     </div>
 
                     <div className={navStyles.right}>
@@ -180,14 +180,14 @@ const Stats = () => {
                                 {open && (
                                     <div className={navStyles.dropdown}>
                                         <p className={navStyles.name}>{user.name}</p>
-                                        <Link className={navStyles.dropdownLink} to="/dashboard" onClick={() => setOpen(false)}>
+                                        {/* <Link className={navStyles.dropdownLink} to="/dashboard" onClick={() => setOpen(false)}>
                                             <span className={navStyles.dropdownIcon}></span>
                                             Dashboard
                                         </Link>
                                         <Link className={navStyles.dropdownLink} to="/editor" onClick={() => setOpen(false)}>
                                             <span className={navStyles.dropdownIcon}></span>
                                             Create Post
-                                        </Link>
+                                        </Link> */}
                                         <button onClick={logout}>
                                             <span style={{ marginRight: '8px' }}></span>
                                             Logout

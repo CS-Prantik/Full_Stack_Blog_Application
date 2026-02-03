@@ -21,7 +21,6 @@ const Stories = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const dropdownRef = useRef(null);
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -32,7 +31,7 @@ const Stories = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [open]);
 
-  // Fetch posts when tab changes
+  
   useEffect(() => {
     fetchPosts();
   }, [activeTab]);
@@ -84,11 +83,9 @@ const Stories = () => {
   const handlePublish = async (postId) => {
     try {
       const token = localStorage.getItem("token");
-      // Publish route is /draft/:id/publish
       await axios.post(`http://localhost:5000/draft/${postId}/publish`, {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      // Switch to published tab to show the new post
       setActiveTab('published');
       alert("Story published! It is now visible in your stories.");
     } catch (err) {

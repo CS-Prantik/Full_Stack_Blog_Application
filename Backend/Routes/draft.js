@@ -5,7 +5,7 @@ const Post = require("../Models/postschema");
 const User = require("../Models/models");
 const authMiddleware = require("../OAUTH/auth");
 
-// Import to Drafts
+
 router.post("/import", authMiddleware, async (req, res) => {
   try {
     const { url } = req.body;

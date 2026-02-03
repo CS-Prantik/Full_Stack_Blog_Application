@@ -9,6 +9,15 @@ const API_URL = 'http://localhost:5000/library'; // Change to your backend URL
 
 const Library = () => {
     const navigate = useNavigate();
+
+    // Helper to strip HTML tags
+    const stripHtml = (html) => {
+        if (!html) return "";
+        const tmp = document.createElement("DIV");
+        tmp.innerHTML = html;
+        return tmp.textContent || tmp.innerText || "";
+    };
+
     const [open, setOpen] = useState(false);
     const [search, setsearch] = useState("");
     const user = JSON.parse(localStorage.getItem("user"));
@@ -62,7 +71,6 @@ const Library = () => {
             setReadingHistory(res.data);
         } catch (error) {
             console.error('Error fetching reading history:', error);
-            // alert('Failed to load reading history');
         } finally {
             setLoading(false);
         }
@@ -262,13 +270,13 @@ const Library = () => {
                     </div>
 
                     <div className={navstyles.searchBox}>
-                        <input
+                        {/* <input
                             type="text"
                             placeholder="Search blogs, topics, authors..."
                             className={navstyles.searchInput}
                             value={search}
                             onChange={(e) => setsearch(e.target.value)}
-                        />
+                        /> */}
                     </div>
 
                     <div className={navstyles.right}>
@@ -290,12 +298,12 @@ const Library = () => {
                             {open && (
                                 <div className={navstyles.dropdown}>
                                     <p className={navstyles.name}>{user.name}</p>
-                                    <Link className={navstyles.dropdownLink} to="/dashboard" onClick={() => setOpen(false)}>
+                                    {/* <Link className={navstyles.dropdownLink} to="/dashboard" onClick={() => setOpen(false)}>
                                         Dashboard
                                     </Link>
                                     <Link className={navstyles.dropdownLink} to="/editor" onClick={() => setOpen(false)}>
                                         Create Post
-                                    </Link>
+                                    </Link> */}
                                     <button onClick={logout}>Logout</button>
                                 </div>
                             )}
@@ -464,11 +472,8 @@ const Library = () => {
                                                 <div className={styles.historyItemLeft}>
                                                     <div className={styles.historyItemHeader}>
                                                         <div className={styles.historyItemIcon}>
-                                                            {item.author?.charAt(0).toUpperCase() || 'A'}
+                                                            {(user.name || 'U')}
                                                         </div>
-                                                        <span className={styles.historyItemMeta}>
-                                                            by {item.author || 'Unknown Author'}
-                                                        </span>
                                                     </div>
 
                                                     <h2
@@ -479,7 +484,7 @@ const Library = () => {
                                                     </h2>
 
                                                     {item.subtitle && (
-                                                        <p className={styles.historyItemSubtitle}>{item.subtitle}</p>
+                                                        <p className={styles.historyItemSubtitle}>{stripHtml(item.subtitle)}</p>
                                                     )}
 
                                                     <div className={styles.historyItemActions}>
