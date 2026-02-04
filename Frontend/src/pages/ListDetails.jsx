@@ -4,6 +4,7 @@ import axios from "axios";
 import Sidebar from "../components/Sidebar";
 import navstyles from "../styles/Navbar.module.css";
 import styles from "../styles/ListDetails.module.css";
+import Navbar from "../components/Navbar";
 
 const API_URL = 'http://localhost:5000/library';
 
@@ -12,6 +13,10 @@ const ListDetails = () => {
     const navigate = useNavigate();
     const [list, setList] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [isEditing, setIsEditing] = useState(false);
+    const [editName, setEditName] = useState("");
+    const [editDescription, setEditDescription] = useState("");
+    const [saving, setSaving] = useState(false);
     const user = JSON.parse(localStorage.getItem("user"));
     const token = localStorage.getItem("token");
 
@@ -27,14 +32,46 @@ const ListDetails = () => {
     const fetchListDetails = async () => {
         try {
             setLoading(true);
-            const res = await axios.get(`${API_URL}/lists/${id}`, {
-                headers: { Authorization: `Bearer ${token}` }
+            const res = await axios.get(`${API_URL}/lists/${id}`, 
+                {
+                headers: { Authorization: `Bearer ${token}` 
+                }
             });
             setList(res.data);
         } catch (error) {
             console.error("Error fetching list:", error);
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleEditClick = () => {
+        setEditName(list.name);
+        setEditDescription(list.description || "");
+        setIsEditing(true);
+    };
+
+    const handleCancelEdit = () => {
+        setIsEditing(false);
+        setEditName("");
+        setEditDescription("");
+    };
+
+    const handleSave = async () => {
+        try {
+            setSaving(true);
+            const res = await axios.put(
+                `${API_URL}/lists/${id}`,
+                { name: editName, description: editDescription },
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
+            setList(res.data);
+            setIsEditing(false);
+        } catch (error) {
+            console.error("Error saving list:", error);
+            alert("Failed to save changes. Please try again.");
+        } finally {
+            setSaving(false);
         }
     };
 
@@ -69,7 +106,6 @@ const ListDetails = () => {
         <div className={styles.pageContainer}>
             <Sidebar />
             <div className={styles.container}>
-                {/* Navbar (reusing standard navbar styles) */}
                 <div className={navstyles.navWrapper}>
                     <div className={navstyles.gradientBg}></div>
                     <nav className={navstyles.nav}>
@@ -107,18 +143,57 @@ const ListDetails = () => {
                         </div>
 
                         <div className={styles.listContent}>
-                            <h1 className={styles.title}>{list.name}</h1>
-                            {list.description && (
-                                <p className={styles.description}>
-                                    {list.description}
-                                </p>
+                            {isEditing ? (
+                                <>
+                                    <input
+                                        type="text"
+                                        value={editName}
+                                        onChange={(e) => setEditName(e.target.value)}
+                                        className={styles.editInput}
+                                        placeholder="List name"
+                                    />
+                                    <textarea
+                                        value={editDescription}
+                                        onChange={(e) => setEditDescription(e.target.value)}
+                                        className={styles.editTextarea}
+                                        placeholder="Description (optional)"
+                                        rows={3}
+                                    />
+                                    <div className={styles.editActions}>
+                                        <button
+                                            onClick={handleSave}
+                                            className={styles.saveButton}
+                                            disabled={saving || !editName.trim()}
+                                        >
+                                            {saving ? "Saving..." : "Save"}
+                                        </button>
+                                        <button
+                                            onClick={handleCancelEdit}
+                                            className={styles.cancelButton}
+                                            disabled={saving}
+                                        >
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </>
+                            ) : (
+                                <>
+                                    <div className={styles.titleRow}>
+                                        <h1 className={styles.title}>{list.name}</h1>
+                                        <button onClick={handleEditClick} className={styles.editButton}>
+                                            ✎ Edit
+                                        </button>
+                                    </div>
+                                    {list.description && (
+                                        <p className={styles.description}>
+                                            {list.description}
+                                        </p>
+                                    )}
+                                </>
                             )}
 
                             <div className={styles.metaBar}>
-                                <div className={styles.metaItem}>
-                                    <span>📚</span>
-                                    <span>{list.stories?.length || 0} stories</span>
-                                </div>
+                                {/* <div className={styles.metaItem}></div> */}
                                 {list.isPrivate && (
                                     <div className={styles.metaItem}>
                                         <span>🔒</span>
@@ -151,15 +226,7 @@ const ListDetails = () => {
                             </Link>
                         ))}
 
-                        {(!list.stories || list.stories.length === 0) && (
-                            <div className={styles.emptyState}>
-                                <div className={styles.emptyIcon}>📝</div>
-                                <div className={styles.emptyText}>No stories in this list yet</div>
-                                <p className={styles.emptySubtext}>
-                                    Go explore some amazing articles and save them to this list!
-                                </p>
-                            </div>
-                        )}
+
                     </div>
                 </div>
             </div>

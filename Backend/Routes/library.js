@@ -55,20 +55,24 @@ router.put('/lists/:id', authMiddleware, async (req, res) => {
     try {
         const { name, description, isPrivate } = req.body;
         
-        const list = await List.findOne({ _id: req.params.id, userId: req.user.id });
+        const list = await List.findOneAndUpdate(
+            { _id: req.params.id, userId: req.user.id },
+            { 
+                ...(name && { name }),
+                ...(description !== undefined && { description }),
+                ...(isPrivate !== undefined && { isPrivate })
+            },
+            { new: true }
+        ).populate('stories.blogId', 'title subtitle image');
         
         if (!list) {
             return res.status(404).json({ message: 'List not found' });
         }
         
-        if (name) list.name = name;
-        if (description !== undefined) list.description = description;
-        if (isPrivate !== undefined) list.isPrivate = isPrivate;
-        
-        await list.save();
         res.json(list);
     } catch (error) {
-        res.status(500).json({ message: 'Server error', error: error.message });
+        console.error('Error updating list:', error);
+        res.status(500).json({ message: 'Failed to update list', error: error.message });
     }
 });
 

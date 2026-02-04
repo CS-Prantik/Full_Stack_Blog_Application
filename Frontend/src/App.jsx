@@ -13,7 +13,6 @@ import EditPost from './components/EditPost';
 import Stats from './pages/Stats'
 import Library from './pages/Library'
 import ListDetails from './pages/ListDetails'
-import Stories from './pages/Stories'
 axios.defaults.baseURL = 'http://localhost:5000/user'
 
 function App() {

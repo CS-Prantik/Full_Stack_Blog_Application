@@ -59,7 +59,7 @@ router.put('/profile', authMiddleware, async (req, res) => {
 
     await profile.save();
 
-    res.json({
+    res.status(200).json({
       message: 'Profile updated successfully',
       bio: profile.bio,
       bioImage: profile.bioImage

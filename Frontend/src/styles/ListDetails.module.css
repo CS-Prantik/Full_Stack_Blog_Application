@@ -68,25 +68,29 @@
 }
 
 .backButton {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    background: white;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: #4a5568;
-    font-size: 1.25rem;
+    font-size: 1.4rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .backButton:hover {
-    background: #f7fafc;
-    color: #1a202c;
-    transform: translateX(-2px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    background: white;
+    color: #667eea;
+    border-color: rgba(102, 126, 234, 0.3);
+    transform: translateX(-4px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
 }
 
 .userInfo {
@@ -137,6 +141,129 @@
     line-height: 1.6;
     max-width: 600px;
     margin-bottom: 24px;
+}
+
+/* ========================================
+   EDIT MODE STYLES
+   ======================================== */
+.titleRow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.editButton {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #667eea;
+    background: rgba(102, 126, 234, 0.1);
+    border: 1px solid rgba(102, 126, 234, 0.2);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.editButton:hover {
+    background: rgba(102, 126, 234, 0.2);
+    border-color: rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+}
+
+.editInput {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a202c;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    margin-bottom: 16px;
+}
+
+.editInput:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.editTextarea {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #4a5568;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 16px;
+    outline: none;
+    resize: vertical;
+    min-height: 80px;
+    transition: all 0.3s ease;
+    margin-bottom: 16px;
+}
+
+.editTextarea:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.editActions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.saveButton {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.saveButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.saveButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cancelButton {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #718096;
+    background: rgba(113, 128, 150, 0.1);
+    border: 1px solid rgba(113, 128, 150, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cancelButton:hover:not(:disabled) {
+    background: rgba(113, 128, 150, 0.2);
+    border-color: rgba(113, 128, 150, 0.3);
+}
+
+.cancelButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .metaBar {
