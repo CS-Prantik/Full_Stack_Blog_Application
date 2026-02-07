@@ -123,30 +123,13 @@ router.post("/google-login",authMiddleware,async(req,res)=>{
    }
 })
 
-// router.post("/posts",authMiddleware,async(req,res)=>{
-//   try
-//   {
-//       const{title,content,tags}=req.body
-//       console.log(title,content,tags)
-//       const post=new Post({title,content,tags,author:req.user.id})
-//       await post.save()
-//       if(!post)
-//       {
-//         return res.status(409).json({message:"Invalid Post"})
-//       }
-//       return res.status(201).json({message:"Post Created Successfully",post})
-//   } catch (err) 
-//   {
-//       return res.status(500).json({message:"Failed To Create Post"})
-//   }
-// })
+
 router.post("/posts", authMiddleware, async (req, res) => {
   try {
     const post = new Post({
       ...req.body,
       author: req.user.id  // Link post to user
     });
-    //console.log(req.user.id)
     if(!post)
     {
       return res.status(409).json({message:"Invalid Post"})
@@ -161,19 +144,9 @@ router.post("/posts", authMiddleware, async (req, res) => {
   }
 });
 
-
-
-
-
-
-
-
-
-
-
 router.get("/posts/me", authMiddleware, async (req, res) => {
  try {
-  const posts = await Post.find({ author: req.user.id }).sort({createdAt: -1,});
+  const posts = await Post.find().sort({createdAt: -1,});
   if(!posts)
   {
     return res.status(404).json({ message: "No posts found" });
@@ -303,18 +276,14 @@ router.get("/posts/me", authMiddleware, async (req, res) => {
 router.get("/posts/me", authMiddleware, async (req, res) => {
   try {
     const { search } = req.query;
-    const userId = req.user.id; // or req.user._id depending on your authMiddleware
+    const userId = req.user.id; 
     
     console.log("Search param:", search);
     console.log("User ID:", userId);
 
-    // IMPORTANT: Build the query correctly
     let query = {
-      author: userId  // Always filter by the authenticated user
+      author: userId  
     };
-
-    // CRITICAL FIX: Only add search condition when search is provided
-    // This prevents returning all posts when search is empty
     if (search && search.trim() !== "") {
       query.title = { 
         $regex: search.trim(), 

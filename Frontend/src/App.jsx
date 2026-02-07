@@ -8,7 +8,6 @@ import Postcard from './components/Postcard';
 import Editor from './pages/Editor'
 import Profile from './pages/Profile'
 import Navbar from './components/Navbar';
-import Dashboard from './pages/Dashboard';
 import EditPost from './components/EditPost';
 import Stats from './pages/Stats'
 import Library from './pages/Library'

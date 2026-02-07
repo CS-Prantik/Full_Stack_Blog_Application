@@ -3,9 +3,7 @@ const router = express.Router();
 const { List, ReadingHistory } = require('../Models/library_schema'); // Adjust path as needed
 const authMiddleware = require('../OAUTH/auth'); // Your auth middleware
 
-// ============ LISTS ROUTES ============
 
-// Get all lists
 router.get('/lists', authMiddleware, async (req, res) => {
     try {
         const lists = await List.find({ userId: req.user.id }).sort({ createdAt: -1 });
@@ -15,7 +13,7 @@ router.get('/lists', authMiddleware, async (req, res) => {
     }
 });
 
-// Get single list
+
 router.get('/lists/:id', authMiddleware, async (req, res) => {
     try {
         const list = await List.findOne({ _id: req.params.id, userId: req.user.id })
@@ -30,7 +28,7 @@ router.get('/lists/:id', authMiddleware, async (req, res) => {
     }
 });
 
-// Create list
+
 router.post('/lists', authMiddleware, async (req, res) => {
     try {
         const { name, description, isPrivate } = req.body;
@@ -50,7 +48,7 @@ router.post('/lists', authMiddleware, async (req, res) => {
     }
 });
 
-// Update list
+
 router.put('/lists/:id', authMiddleware, async (req, res) => {
     try {
         const { name, description, isPrivate } = req.body;
@@ -76,7 +74,7 @@ router.put('/lists/:id', authMiddleware, async (req, res) => {
     }
 });
 
-// Delete list
+
 router.delete('/lists/:id', authMiddleware, async (req, res) => {
     try {
         const list = await List.findOneAndDelete({ _id: req.params.id, userId: req.user.id });
@@ -91,9 +89,7 @@ router.delete('/lists/:id', authMiddleware, async (req, res) => {
     }
 });
 
-// ============ READING HISTORY ROUTES ============
 
-// Get all reading history
 router.get('/reading-history', authMiddleware, async (req, res) => {
     try {
         const history = await ReadingHistory.find({ userId: req.user.id })
@@ -104,7 +100,7 @@ router.get('/reading-history', authMiddleware, async (req, res) => {
     }
 });
 
-// Add to reading history
+
 router.post('/reading-history', authMiddleware, async (req, res) => {
     try {
         const { blogId, title, subtitle, author, image } = req.body;
@@ -129,7 +125,7 @@ router.post('/reading-history', authMiddleware, async (req, res) => {
     }
 });
 
-// Delete single history entry
+
 router.delete('/reading-history/:id', authMiddleware, async (req, res) => {
     try {
         const history = await ReadingHistory.findOneAndDelete({ 
@@ -147,7 +143,7 @@ router.delete('/reading-history/:id', authMiddleware, async (req, res) => {
     }
 });
 
-// Clear all history
+
 router.delete('/reading-history', authMiddleware, async (req, res) => {
     try {
         await ReadingHistory.deleteMany({ userId: req.user.id });

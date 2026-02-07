@@ -81,6 +81,11 @@ export default function Profile() {
   };
 
   const handleSaveBio = async () => {
+    if (!tempBio.trim()) {
+      alert("Bio is needed");
+      return;
+    }
+
     try {
       // Only send bio and bioImage (no other user fields)
       const res = await axios.put(
@@ -100,6 +105,27 @@ export default function Profile() {
     } catch (err) {
       console.error("Failed to save bio:", err);
       alert("Failed to save bio. Please try again.");
+    }
+  };
+
+  const handleDeleteBio = async () => {
+    if (window.confirm("Are you sure you want to delete your bio?")) {
+      try {
+        const res = await axios.delete("http://localhost:5000/profile/delete-bio", {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (res.status === 200) {
+          setBio("");
+          setBioImage("");
+          setTempBio("");
+          setIsEditingBio(false);
+          alert("Bio deleted successfully!");
+        }
+      } catch (err) {
+        console.error("Failed to delete bio:", err);
+        alert("Failed to delete bio. Please try again.");
+      }
     }
   };
 
@@ -218,6 +244,13 @@ export default function Profile() {
                       <label htmlFor="bioImageUpload" className={profileStyles.insertPhotoBtn}>
                         📷 Add photo
                       </label>
+                      <button
+                        className={profileStyles.saveBtn}
+                        onClick={handleDeleteBio}
+                        style={{ marginRight: '8px' }}
+                      >
+                        Delete
+                      </button>
                       <button className={profileStyles.cancelBtn} onClick={handleCancelBioEdit}>
                         Cancel
                       </button>

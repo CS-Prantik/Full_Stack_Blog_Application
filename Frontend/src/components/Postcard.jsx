@@ -62,7 +62,7 @@ const Postcard = () => {
         }
       );
 
-      navigate("/dashboard");
+      navigate("/stats");
     } catch (err) {
       alert("Delete failed");
     }

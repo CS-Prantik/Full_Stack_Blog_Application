@@ -30,9 +30,11 @@ const CreatePost = () => {
   const [content, setContent] = useState("");
   const [isPreview, setIsPreview] = useState(false);
   const [error, setError] = useState("");
+  const [isCodeBlockActive, setIsCodeBlockActive] = useState(false);
 
   const editorRef = useRef(null);
   const imageInputRef = useRef(null);
+  const codeBlockRef = useRef(null);
 
   // States for toolbar button active appearance
   const [activeFormats, setActiveFormats] = useState({
@@ -63,6 +65,30 @@ const CreatePost = () => {
     };
   }, []);
 
+  // Deactivate code block mode when clicking outside the code block
+  useEffect(() => {
+    const handleEditorClick = (e) => {
+      if (isCodeBlockActive && codeBlockRef.current) {
+        // Check if click is outside the code block
+        if (!codeBlockRef.current.contains(e.target)) {
+          setIsCodeBlockActive(false);
+          codeBlockRef.current = null;
+        }
+      }
+    };
+
+    const editor = editorRef.current;
+    if (editor) {
+      editor.addEventListener("click", handleEditorClick);
+    }
+
+    return () => {
+      if (editor) {
+        editor.removeEventListener("click", handleEditorClick);
+      }
+    };
+  }, [isCodeBlockActive]);
+
   // Handlers for formatting
   const handleFormat = (command, value = null) => {
     editorRef.current?.focus();
@@ -70,6 +96,30 @@ const CreatePost = () => {
     checkActiveFormats();
 
     // Update content immediately
+    if (editorRef.current) {
+      setContent(editorRef.current.innerHTML);
+    }
+  };
+
+  // Special handler for lists to ensure they work after content is written
+  const insertList = (listType) => {
+    editorRef.current?.focus();
+
+    const selection = window.getSelection();
+
+    // If there's no selection or selection is collapsed with no anchor in editor
+    if (!selection.rangeCount || !editorRef.current.contains(selection.anchorNode)) {
+      // Create a new range at the end of the editor
+      const range = document.createRange();
+      range.selectNodeContents(editorRef.current);
+      range.collapse(false); // collapse to end
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+
+    document.execCommand(listType, false, null);
+    checkActiveFormats();
+
     if (editorRef.current) {
       setContent(editorRef.current.innerHTML);
     }
@@ -87,6 +137,90 @@ const CreatePost = () => {
     const url = prompt("Enter URL:");
     if (url) {
       handleFormat("createLink", url);
+    }
+  };
+
+  // Toggle code block - creates single block on activation, removes on deactivation
+  const toggleCodeBlock = () => {
+    if (!isCodeBlockActive) {
+      // Activate code block mode - insert single PRE element
+      editorRef.current?.focus();
+      const selection = window.getSelection();
+      const range = selection.getRangeAt(0);
+
+      // Create a single PRE element
+      const pre = document.createElement('pre');
+      pre.className = 'code-block';
+      pre.style.background = '#f5f5f5';
+      pre.style.padding = '16px';
+      pre.style.borderRadius = '8px';
+      pre.style.marginTop = '16px';
+      pre.style.marginBottom = '16px';
+      pre.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.1)';
+
+      range.insertNode(pre);
+
+      // Move cursor inside the PRE
+      const newRange = document.createRange();
+      newRange.setStart(pre, 0);
+      newRange.collapse(true);
+      selection.removeAllRanges();
+      selection.addRange(newRange);
+
+      codeBlockRef.current = pre;
+      setIsCodeBlockActive(true);
+
+      // Update content
+      if (editorRef.current) {
+        setContent(editorRef.current.innerHTML);
+      }
+    } else {
+      // Deactivate code block mode - remove the code block
+      if (codeBlockRef.current && codeBlockRef.current.parentNode) {
+        // Move any content out of the PRE before removing
+        const parent = codeBlockRef.current.parentNode;
+        const textContent = codeBlockRef.current.textContent;
+
+        if (textContent && textContent.trim()) {
+          const textNode = document.createTextNode(textContent);
+          parent.insertBefore(textNode, codeBlockRef.current);
+        }
+
+        codeBlockRef.current.remove();
+      }
+      codeBlockRef.current = null;
+      setIsCodeBlockActive(false);
+
+      // Update content
+      if (editorRef.current) {
+        setContent(editorRef.current.innerHTML);
+      }
+    }
+  };
+
+  // Handle Enter key in code block to prevent multiple blocks
+  const handleKeyDown = (e) => {
+    if (isCodeBlockActive && e.key === 'Enter') {
+      e.preventDefault();
+
+      // Insert a line break instead of a new block
+      const selection = window.getSelection();
+      const range = selection.getRangeAt(0);
+
+      const br = document.createElement('br');
+      range.deleteContents();
+      range.insertNode(br);
+
+      // Move cursor after the BR
+      range.setStartAfter(br);
+      range.setEndAfter(br);
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      // Update content
+      if (editorRef.current) {
+        setContent(editorRef.current.innerHTML);
+      }
     }
   };
 
@@ -228,14 +362,14 @@ const CreatePost = () => {
 
               <button
                 className={`${styles.toolBtn} ${activeFormats.insertUnorderedList ? styles.activeToolBtn : ''}`}
-                onMouseDown={(e) => { e.preventDefault(); handleFormat("insertUnorderedList"); }}
+                onMouseDown={(e) => { e.preventDefault(); insertList("insertUnorderedList"); }}
               >
                 <List size={18} />
               </button>
 
               <button
                 className={`${styles.toolBtn} ${activeFormats.insertOrderedList ? styles.activeToolBtn : ''}`}
-                onMouseDown={(e) => { e.preventDefault(); handleFormat("insertOrderedList"); }}
+                onMouseDown={(e) => { e.preventDefault(); insertList("insertOrderedList"); }}
               >
                 <ListOrdered size={18} />
               </button>
@@ -255,8 +389,8 @@ const CreatePost = () => {
               </button>
 
               <button
-                className={styles.toolBtn}
-                onMouseDown={(e) => { e.preventDefault(); handleFormat("formatBlock", "PRE"); }}
+                className={`${styles.toolBtn} ${isCodeBlockActive ? styles.activeToolBtn : ''}`}
+                onMouseDown={(e) => { e.preventDefault(); toggleCodeBlock(); }}
               >
                 <Code size={18} />
               </button>
@@ -280,6 +414,7 @@ const CreatePost = () => {
               suppressContentEditableWarning
               placeholder="Tell your story..."
               onInput={(e) => setContent(e.currentTarget.innerHTML)}
+              onKeyDown={handleKeyDown}
               style={{ minHeight: "400px", outline: "none" }}
             ></div>
           ) : (
